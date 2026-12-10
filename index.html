@@ -1,47 +1,23 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>NEXUS URL Generator</title>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>NEXUS URL Generator</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--text:#edf3ff;--muted:#9fb0c9;--accent:#70a5ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#111c31);color:var(--text);font:16px/1.55 system-ui,sans-serif}
-main{max-width:850px;margin:40px auto;padding:20px}.card{background:#121d30;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 36px #0003}
-h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:14px 0 6px}
-input,select,button{width:100%;border-radius:10px;border:1px solid var(--line);padding:12px;background:#0b1526;color:var(--text);font:inherit}
-button{background:#2459a8;border:0;font-weight:700;cursor:pointer;margin-top:16px}button.secondary{background:#26364f}
-.output{overflow-wrap:anywhere;background:#09111e;padding:14px;border-radius:10px;border:1px dashed #405777;margin-top:12px;min-height:48px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}}
-.notice{border-left:3px solid #e5b85c;padding:10px 14px;background:#2b261b;color:#f7e7c1;border-radius:8px}
-small{color:var(--muted)}a{color:#9fc2ff}
-</style>
-</head>
-<body><main>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--text:#edf3ff;--muted:#9fb0c9}*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#111c31);color:var(--text);font:16px/1.55 system-ui,sans-serif}main{max-width:850px;margin:40px auto;padding:20px}.card{background:#121d30;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 36px #0003}h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.muted,small{color:var(--muted)}label{display:block;font-weight:650;margin:14px 0 6px}input,select,button{width:100%;border-radius:10px;border:1px solid var(--line);padding:12px;background:#0b1526;color:var(--text);font:inherit}button{background:#2459a8;border:0;font-weight:700;cursor:pointer;margin-top:16px}button.secondary{background:#26364f}.output{overflow-wrap:anywhere;background:#09111e;padding:14px;border-radius:10px;border:1px dashed #405777;margin-top:12px;min-height:48px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.row{grid-template-columns:1fr}}.notice{border-left:3px solid #e5b85c;padding:10px 14px;background:#2b261b;color:#f7e7c1;border-radius:8px}a{color:#9fc2ff}
+</style></head><body><main>
 <header><p class="muted">NEXUS • LINK MANAGEMENT</p><h1>Hostname & URL Generator</h1><p class="muted">Tạo liên kết dài có mã tham chiếu cho hai website NEXUS.</p></header>
-<section class="card">
-<div class="notice"><b>Giới hạn GitHub Pages:</b> công cụ này tạo URL dài trên hostname GitHub Pages hiện có. Nó không thể đăng ký hostname/subdomain mới. Muốn có hostname riêng cần domain do bạn sở hữu hoặc nhà cung cấp hỗ trợ.</div>
+<section class="card"><div class="notice"><b>Giới hạn GitHub Pages:</b> công cụ này tạo URL dài trên hostname GitHub Pages hiện có. Nó không thể đăng ký hostname/subdomain mới. Muốn có hostname riêng cần domain do bạn sở hữu hoặc nhà cung cấp hỗ trợ.</div>
 <label for="site">Website đích</label><select id="site"><option value="admin">NEXUS Admin</option><option value="linkhack">NEXUS Linkhack</option></select>
 <div class="row"><div><label for="label">Tên liên kết (tùy chọn)</label><input id="label" maxlength="48" placeholder="ví dụ: admin-access-portal"></div><div><label for="length">Độ dài mã</label><select id="length"><option value="24">24 ký tự</option><option value="40" selected>40 ký tự</option><option value="64">64 ký tự</option><option value="96">96 ký tự</option></select></div></div>
-<button id="generate">Tạo URL</button>
-<label>Liên kết được tạo</label><div class="output" id="result" aria-live="polite">Chưa tạo liên kết.</div>
-<div class="row"><button class="secondary" id="copy" disabled>Sao chép URL</button><button class="secondary" id="open" disabled>Mở website đích</button></div>
-<small>Mã được tạo ngay trên trình duyệt; chưa được đăng ký hoặc lưu vào máy chủ.</small>
-</section>
-<section class="card"><h2>Hai website được cấu hình</h2>
-<p><b>NEXUS Admin</b><br><a href="https://jinojukai.github.io/ADMIN_PANEL/">Mở website</a></p>
-<p><b>NEXUS Linkhack</b><br><a href="https://jinojukai.github.io/Linkhack/">Mở website</a></p>
-<p class="muted">Các liên kết đích được cố định trong mã nguồn để tránh biến công cụ thành dịch vụ chuyển hướng tới địa chỉ tùy ý.</p>
-</section>
-<footer class="muted"><small>NEXUS URL Generator • Static GitHub Pages scaffold • Không lưu thông tin đăng nhập hoặc bí mật.</small></footer>
-</main>
+<button id="generate">Tạo URL</button><label>Liên kết được tạo</label><div class="output" id="result" aria-live="polite">Chưa tạo liên kết.</div>
+<div class="row"><button class="secondary" id="copy" disabled>Sao chép URL</button><button class="secondary" id="open" disabled>Mở website đích</button></div><small>Mã tham chiếu được tạo trên trình duyệt, không được đăng ký hoặc lưu trên máy chủ.</small></section>
+<section class="card"><h2>Hai website được cấu hình</h2><p><b>NEXUS Admin</b><br><a href="https://jinojukai.github.io/ADMIN_PANEL/">Mở website</a></p><p><b>NEXUS Linkhack</b><br><a href="https://jinojukai.github.io/Linkhack/">Mở website</a></p><p class="muted">Đích chuyển hướng được cố định trong mã nguồn, không nhận URL tùy ý.</p></section>
+<footer class="muted"><small>NEXUS URL Generator • Static GitHub Pages scaffold • Không lưu thông tin đăng nhập hoặc bí mật.</small></footer></main>
 <script>
 const targets={admin:"https://jinojukai.github.io/ADMIN_PANEL/",linkhack:"https://jinojukai.github.io/Linkhack/"};
 const $=id=>document.getElementById(id);let lastUrl="",lastTarget="";
-function randomHex(n){const bytes=new Uint8Array(Math.ceil(n/2));crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("").slice(0,n)}
+function randomHex(n){const b=new Uint8Array(Math.ceil(n/2));crypto.getRandomValues(b);return Array.from(b,x=>x.toString(16).padStart(2,"0")).join("").slice(0,n)}
 function slug(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48)}
-$("generate").addEventListener("click",()=>{const site=$("site").value;const name=slug($("label").value)||"nexus-access";const code=randomHex(Number($("length").value));lastTarget=targets[site];const base=location.origin+location.pathname;lastUrl=base+"?site="+site+"&name="+encodeURIComponent(name)+"&ref="+code;$("result").textContent=lastUrl;$("copy").disabled=false;$("open").disabled=false});
+$("generate").addEventListener("click",()=>{const site=$("site").value,name=slug($("label").value)||"nexus-access",code=randomHex(Number($("length").value));lastTarget=targets[site];lastUrl=location.origin+location.pathname+"?site="+site+"&name="+encodeURIComponent(name)+"&ref="+code;$("result").textContent=lastUrl;$("copy").disabled=false;$("open").disabled=false});
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastUrl);$("copy").textContent="Đã sao chép";setTimeout(()=>$("copy").textContent="Sao chép URL",1600)}catch{$("result").textContent=lastUrl+" (Hãy sao chép thủ công)"}});
 $("open").addEventListener("click",()=>{if(lastTarget)location.href=lastTarget});
+const requested=new URLSearchParams(location.search).get("site");if(targets[requested]){document.body.innerHTML='<main><section class="card"><h1>Đang chuyển tới NEXUS…</h1><p class="muted">Liên kết tham chiếu hợp lệ. Nếu không tự chuyển, <a id="continue">nhấn vào đây</a>.</p></section></main>';document.getElementById("continue").href=targets[requested];location.replace(targets[requested]);}
 </script></body></html>
